@@ -50,6 +50,21 @@ class EmbeddedNavigationMapView(
         if((this.arguments?.get("enableOnMapTapCallback") as Boolean)) {
             this.binding.navigationView.registerMapObserver(onMapClick)
         }
+
+        var styleDay = this.arguments?.get("mapStyleUrlDay") as String
+        var styleNight = this.arguments?.get("mapStyleUrlNight") as String
+
+        if (styleDay != null) {
+            this.binding.navigationView.customizeViewOptions {
+                mapStyleUriDay = styleDay
+            }
+        }
+
+        if (styleNight != null) {
+            this.binding.navigationView.customizeViewOptions {
+                mapStyleUriNight = styleNight
+            }
+        }
     }
 
     override fun getView(): View {
